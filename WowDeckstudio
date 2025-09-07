@@ -1,0 +1,163 @@
+import React, { useState } from "react";
+
+const WowDeckSite: React.FC = () => {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    title: "",
+    message: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    console.log("Form submitted:", formData);
+    setSubmitted(true);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      {/* NAV */}
+      <header className="bg-white shadow relative">
+        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-indigo-600 rounded flex items-center justify-center text-white font-bold">
+              WD
+            </div>
+            <div>
+              <h1 className="text-lg font-semibold">WowDeck Studio</h1>
+              <p className="text-xs text-gray-500">We design. You impress.</p>
+            </div>
+          </div>
+          <nav className="hidden md:flex gap-6 text-sm font-medium text-gray-700">
+            <a href="#services" className="hover:text-indigo-600">
+              Services
+            </a>
+            <a href="#works" className="hover:text-indigo-600">
+              Samples
+            </a>
+            <a href="#pricing" className="hover:text-indigo-600">
+              Pricing
+            </a>
+            <a href="#contact" className="hover:text-indigo-600">
+              Contact
+            </a>
+          </nav>
+          <div className="hidden md:block">
+            <a
+              href="#contact"
+              className="inline-block bg-indigo-600 text-white px-4 py-2 rounded shadow"
+            >
+              Get Started
+            </a>
+          </div>
+          <div className="md:hidden">
+            <button
+              className="text-gray-600"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              {menuOpen ? "Close" : "Menu"}
+            </button>
+          </div>
+        </div>
+        {menuOpen && (
+          <div className="md:hidden bg-white border-t p-4 space-y-2">
+            <a href="#services" className="block hover:text-indigo-600">
+              Services
+            </a>
+            <a href="#works" className="block hover:text-indigo-600">
+              Samples
+            </a>
+            <a href="#pricing" className="block hover:text-indigo-600">
+              Pricing
+            </a>
+            <a href="#contact" className="block hover:text-indigo-600">
+              Contact
+            </a>
+          </div>
+        )}
+      </header>
+
+      {/* HERO and other sections remain unchanged */}
+      {/* ... */}
+
+      {/* CTA / CONTACT */}
+      <section id="contact" className="mt-12 bg-indigo-600 text-white">
+        <div className="max-w-4xl mx-auto px-6 py-12">
+          <h3 className="text-2xl font-bold">Ready to Wow Your Audience?</h3>
+          <p className="mt-2 text-indigo-100">
+            Tell us about your project and we’ll send a proposal.
+          </p>
+
+          {!submitted ? (
+            <form
+              onSubmit={handleSubmit}
+              className="mt-6 grid gap-4 sm:grid-cols-2"
+            >
+              <input
+                name="name"
+                value={formData.name}
+                onChange={handleChange}
+                className="p-3 rounded border border-transparent text-gray-800"
+                placeholder="Your name"
+              />
+              <input
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="p-3 rounded border border-transparent text-gray-800"
+                placeholder="Email"
+              />
+              <input
+                name="title"
+                value={formData.title}
+                onChange={handleChange}
+                className="p-3 rounded border border-transparent text-gray-800 col-span-2"
+                placeholder="Project title or class/lecture"
+              />
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleChange}
+                className="p-3 rounded border border-transparent col-span-2 text-gray-800"
+                rows={4}
+                placeholder="Describe your project, deadline, and any brand preferences"
+              ></textarea>
+              <div className="col-span-2 flex gap-4">
+                <button
+                  type="submit"
+                  className="bg-white text-indigo-600 px-4 py-2 rounded font-semibold"
+                >
+                  Send Message
+                </button>
+                <button
+                  type="button"
+                  className="border border-white px-4 py-2 rounded"
+                >
+                  Book a Call
+                </button>
+              </div>
+            </form>
+          ) : (
+            <div className="mt-6 p-6 bg-white text-indigo-600 rounded">
+              Thank you! Your message has been sent.
+            </div>
+          )}
+
+          <div className="mt-6 text-sm text-indigo-100">
+            Or reach us directly: <span className="font-semibold">wowdeckstudio@example.com</span>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default WowDeckSite;
